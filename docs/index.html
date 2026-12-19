@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TikTok LIVE Text to Speech for OBS: Free Browser Page</title>
-<meta name="description" content="Read your TikTok LIVE chat aloud with a ready-made page. Type your username and key, press Start, or add it to OBS as a browser source. No install, no code.">
+<title>TikTok LIVE Text to Speech: Read Chat Aloud in Your Browser</title>
+<meta name="description" content="Read your TikTok LIVE chat aloud with a ready-made page. Type your username and key, press Start in Chrome or Edge, and let OBS capture the sound. No install, no code.">
 <link rel="canonical" href="https://tiktool.github.io/tiktok-live-tts/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="TikTok LIVE Text to Speech for OBS">
-<meta property="og:description" content="A ready-made page that reads your TikTok LIVE chat aloud. Works in a browser tab or as an OBS browser source.">
+<meta property="og:title" content="TikTok LIVE Text to Speech in Your Browser">
+<meta property="og:description" content="A ready-made page that reads your TikTok LIVE chat aloud in Chrome or Edge. OBS captures the sound.">
 <meta property="og:url" content="https://tiktool.github.io/tiktok-live-tts/">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
@@ -20,7 +20,7 @@
     {
       "@type": "Question",
       "name": "How do I get text to speech on TikTok LIVE?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Open this page, type your TikTok username and your tik.tools key, and press Start. Every new chat comment is read aloud with your browser's voices and shown in a short list. For OBS, use the Copy OBS link button and paste the link into a browser source." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Open this page, type your TikTok username and your tik.tools key, and press Start. Every new chat comment is read aloud with your browser's voices and shown in a short list. To get it on stream, keep the tab open and let OBS capture the sound." }
     },
     {
       "@type": "Question",
@@ -30,7 +30,7 @@
     {
       "@type": "Question",
       "name": "Why do I hear nothing in OBS?",
-      "acceptedAnswer": { "@type": "Answer", "text": "In the browser source properties turn on the option called Control audio via OBS, then check the source in the OBS audio mixer. In a normal browser tab, click the page once, because browsers only speak after a click." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Speech inside an OBS Browser source is reported to be unreliable. Open the page in Chrome or Edge instead, press Start, keep the tab open, and let OBS capture the sound with Desktop Audio or an Application Audio Capture source." }
     }
   ]
 }
@@ -38,8 +38,8 @@
 </head>
 <body>
 <main id="panel">
-  <h1>TikTok LIVE text to speech for OBS</h1>
-  <p class="lead">Reads your TikTok LIVE chat out loud. Works in a browser tab or as an OBS browser source.</p>
+  <h1>TikTok LIVE text to speech</h1>
+  <p class="lead">Reads your TikTok LIVE chat out loud. Open it in Chrome or Edge on the computer you stream from.</p>
 
   <label for="user">Your TikTok username</label>
   <input id="user" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourname">
@@ -52,6 +52,7 @@
   <button id="stop" class="big" type="button" hidden>Stop</button>
   <button id="retry" type="button" hidden>Try again</button>
   <button id="enable" type="button" hidden>Click here to allow sound</button>
+  <p id="voiceNote" class="warn" role="status" hidden></p>
   <p id="status" role="status" aria-live="polite"></p>
   <ul id="list" aria-label="Latest comments"></ul>
 
@@ -68,26 +69,25 @@
   <div class="btns"><button id="test" type="button">Test the voice</button></div>
   <p class="note">Settings stay on this device, in your browser.</p>
 
-  <h2>Use it in OBS</h2>
-  <label class="row"><input id="hide" type="checkbox"> Empty transparent overlay (sound only)</label>
-  <div class="btns"><button id="copy" type="button">Copy OBS link</button></div>
-  <input id="link" type="text" readonly hidden aria-label="OBS link">
-  <p class="warn">The OBS link contains your key. Do not show it on stream and do not share it. Nothing is sent to GitHub: the settings live after the # in the link, which browsers never send to a server.</p>
+  <h2>Start with one link</h2>
+  <div class="btns"><button id="copy" type="button">Copy start link</button></div>
+  <input id="link" type="text" readonly hidden aria-label="Start link">
+  <p class="warn">The start link contains your key. Do not show it on stream and do not share it. Nothing is sent to GitHub: the settings live after the # in the link, which browsers never send to a server. Opening the link still needs one click on the page before the voice may speak.</p>
 
   <h2>How to read your TikTok LIVE chat aloud</h2>
   <ol>
-    <li>Type your TikTok username and your tik.tools key, then press Start while you are live.</li>
-    <li>Press Copy OBS link. In OBS add a Browser source and paste the link as the URL.</li>
-    <li>In the source properties turn on Control audio via OBS, so the voice shows in the audio mixer.</li>
+    <li>Open this page in Chrome or Edge on the computer you stream from.</li>
+    <li>Type your TikTok username and your tik.tools key, then press <b>Start</b> while you are live. The click is needed: browsers block speech until you click.</li>
+    <li>Keep the tab open. In OBS the sound is picked up by <b>Desktop Audio</b> (on by default), or add an <b>Application Audio Capture (BETA)</b> source for Chrome or Edge (Windows 10 version 2004 or later, OBS 28 or later).</li>
   </ol>
 
   <h2>Questions</h2>
   <h3>How do I get text to speech on TikTok LIVE?</h3>
-  <p>Open this page, type your TikTok username and your tik.tools key, and press Start. Every new chat comment is read aloud with your browser's voices and shown in a short list. For OBS, use the Copy OBS link button and paste the link into a browser source.</p>
+  <p>Open this page, type your TikTok username and your tik.tools key, and press Start. Every new chat comment is read aloud with your browser's voices and shown in a short list. To get it on stream, keep the tab open and let OBS capture the sound.</p>
   <h3>Is it free?</h3>
   <p>The page and its code are free and open source. It needs a tik.tools key to receive chat. A 7-day evaluation key is free, and paid plans apply after that. See <a href="https://tik.tools/pricing" rel="noopener">tik.tools pricing</a> for current plans.</p>
   <h3>Why do I hear nothing in OBS?</h3>
-  <p>In the browser source properties turn on the option called Control audio via OBS, then check the source in the OBS audio mixer. In a normal browser tab, click the page once, because browsers only speak after a click.</p>
+  <p>Speech inside an OBS Browser source is reported to be unreliable. Open the page in Chrome or Edge instead, press Start, keep the tab open, and let OBS capture the sound with Desktop Audio or an Application Audio Capture source.</p>
 
   <footer>
     <p>Made by TikTools. Open source (MIT). Not affiliated with TikTok.</p>

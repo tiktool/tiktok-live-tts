@@ -1,15 +1,15 @@
 import {
   parseHash, buildHash, normalize, blockedList, isBlocked, prepareSpeech, spokenName,
-  pushCapped, buildWsUrl, retryDelay, closeInfo, chatFromMessage, LIMITS,
+  pushCapped, buildWsUrl, retryDelay, closeInfo, chatFromMessage, voiceProblem, LIMITS,
 } from './tts.js';
 
 const STORE = 'tiktok-live-tts.settings';
 const $ = (id) => document.getElementById(id);
 const el = {
   user: $('user'), key: $('key'), voice: $('voice'), rate: $('rate'), rateOut: $('rateOut'),
-  readName: $('readName'), blocked: $('blocked'), maxLen: $('maxLen'), hide: $('hide'),
+  readName: $('readName'), blocked: $('blocked'), maxLen: $('maxLen'),
   start: $('start'), stop: $('stop'), retry: $('retry'), copy: $('copy'), link: $('link'),
-  status: $('status'), list: $('list'), enable: $('enable'), panel: $('panel'), test: $('test'),
+  status: $('status'), voiceNote: $('voiceNote'), list: $('list'), enable: $('enable'), panel: $('panel'), test: $('test'),
 };
 
 const fromHash = parseHash(location.hash);
@@ -33,7 +33,7 @@ function loadStored() {
 function readForm() {
   return normalize({
     user: el.user.value, key: el.key.value, voice: el.voice.value, rate: el.rate.value,
-    readName: el.readName.checked, blocked: el.blocked.value, maxLen: el.maxLen.value, hide: el.hide.checked,
+    readName: el.readName.checked, blocked: el.blocked.value, maxLen: el.maxLen.value,
   });
 }
 
@@ -45,7 +45,6 @@ function writeForm(s) {
   el.readName.checked = s.readName;
   el.blocked.value = s.blocked;
   el.maxLen.value = String(s.maxLen);
-  el.hide.checked = s.hide;
 }
 
 function say(text, kind = '') {
@@ -68,6 +67,17 @@ function fillVoices() {
     el.voice.append(o);
   }
   el.voice.value = voices.some((v) => v.name === keep) ? keep : '';
+  checkVoices();
+}
+
+let voicesChecked = false;
+function checkVoices() {
+  const supported = 'speechSynthesis' in window;
+  const count = supported ? speechSynthesis.getVoices().length : 0;
+  if (!voicesChecked && !count) return;
+  const msg = voiceProblem(count, supported);
+  el.voiceNote.textContent = msg;
+  el.voiceNote.hidden = !msg;
 }
 
 function addRow(uniqueId, comment) {
@@ -186,7 +196,7 @@ function start() {
   attempt = 0;
   wantOpen = true;
   setRunning(true);
-  speechSynthesis.cancel();
+  window.speechSynthesis?.cancel();
   connect();
 }
 
@@ -197,7 +207,7 @@ function stop() {
   ws = null;
   queue = [];
   speaking = false;
-  speechSynthesis.cancel();
+  window.speechSynthesis?.cancel();
   setRunning(false);
   say('Stopped.', 'info');
 }
@@ -220,7 +230,7 @@ el.rate.addEventListener('input', () => {
 });
 el.test.addEventListener('click', () => {
   settings = readForm();
-  speechSynthesis.cancel();
+  window.speechSynthesis?.cancel();
   const u = new SpeechSynthesisUtterance('This is how chat will sound.');
   const v = speechSynthesis.getVoices().find((x) => x.name === settings.voice);
   if (v) u.voice = v;
@@ -250,15 +260,13 @@ window.addEventListener('pagehide', () => {
   if (ws) ws.close();
 });
 
-if (!('speechSynthesis' in window)) {
-  say('This browser has no speech support.', 'err');
-} else {
+if ('speechSynthesis' in window) {
   speechSynthesis.addEventListener('voiceschanged', fillVoices);
   fillVoices();
 }
 writeForm(settings);
-fillVoices();
+if ('speechSynthesis' in window) fillVoices();
+setTimeout(() => { voicesChecked = true; checkVoices(); }, 3000);
 if (fromHash) {
-  if (settings.hide) document.body.classList.add('hide');
   if (settings.user && settings.key) start();
 }

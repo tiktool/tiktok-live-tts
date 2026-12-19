@@ -1,6 +1,6 @@
-# TikTok LIVE text to speech page for OBS
+# TikTok LIVE text to speech page
 
-A ready-made page that reads your TikTok LIVE chat aloud. Open it in a browser tab or add it to OBS as a browser source. Plain HTML, CSS and JavaScript: no install, no build, no dependencies.
+A ready-made page that reads your TikTok LIVE chat aloud with your browser's own voices. Open it in Chrome or Edge on the computer you stream from. Plain HTML, CSS and JavaScript: no install, no build, no dependencies.
 
 Page: https://tiktool.github.io/tiktok-live-tts/
 
@@ -9,17 +9,17 @@ Made by TikTools. Not affiliated with TikTok.
 ## What you need
 
 - A tik.tools key. A [7-day evaluation key is free](https://tik.tools/login), paid plans apply after that (see [pricing](https://tik.tools/pricing)). The page receives chat through the tik.tools WebSocket API.
-- A browser with speech support (Chrome, Edge, Safari) or OBS.
+- Chrome or Edge on the computer you stream from.
 
-## Use it in OBS
+## Steps
 
-1. Open the page, type your TikTok username and your key, and press **Copy OBS link**.
-2. In OBS add a **Browser** source and paste the link as the URL.
-3. In the source properties turn on **Control audio via OBS**, so the voice appears in the audio mixer. Tick "Empty transparent overlay" before copying if you want a sound-only source.
+1. Open the page in Chrome or Edge on the computer you stream from.
+2. Type your TikTok username and your tik.tools key, then press **Start** while you are live. The click is needed: browsers block speech until you click.
+3. Keep the tab open. In OBS the sound is picked up by **Desktop Audio** (OBS captures desktop audio by default), or add an **Application Audio Capture (BETA)** source for Chrome or Edge (Windows 10 version 2004 or later, OBS 28 or later, see the [OBS guide](https://obsproject.com/kb/application-audio-capture-guide)).
 
-The OBS link holds your settings after the `#`. Browsers never send that part to a server, so nothing goes to GitHub. The link contains your key: do not show it on stream and do not share it.
+Voice inside an OBS Browser source is not supported here: reports say the voice list comes back empty there. If the page finds no voices it says so.
 
-A browser tab needs one click before it may speak. OBS does not.
+**Copy start link** builds a link with your settings after the `#`. Browsers never send that part to a server, so nothing goes to GitHub. The link contains your key: do not show it on stream and do not share it. Opening it still needs one click on the page before the voice may speak.
 
 ## Options
 
@@ -32,9 +32,8 @@ A browser tab needs one click before it may speak. OBS does not.
 | Read the name | `1` reads the name before each comment, `0` does not | `n` |
 | Blocked words | Comma separated, matching comments are skipped | `b` |
 | Longest message | 20 to 500 characters, longer comments are cut | `m` |
-| Hide | `1` shows an empty transparent page, sound only | `hide` |
 
-Example: `https://tiktool.github.io/tiktok-live-tts/#u=yourname&k=YOUR_KEY&n=1&hide=1`
+Example: `https://tiktool.github.io/tiktok-live-tts/#u=yourname&k=YOUR_KEY&n=1`
 
 Links in comments are spoken as "link". At most 20 comments wait to be spoken, the oldest are dropped first. The list on the page shows the latest 30.
 

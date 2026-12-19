@@ -2,8 +2,6 @@
 @media (prefers-color-scheme: dark) { :root { --bg: #111418; --fg: #eceff3; --mut: #9aa4b1; --line: #2b323b; --acc: #5aa9ff; --err: #ff8a80; --ok: #6fd18a; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
-body.hide { background: transparent; }
-body.hide > * { display: none; }
 main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
 h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 8px; }
 h2 { font-size: 1.15rem; margin: 32px 0 8px; }

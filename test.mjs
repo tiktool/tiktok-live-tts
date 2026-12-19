@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import {
   DEFAULTS, LIMITS, parseHash, buildHash, normalize, cleanUser, blockedList, isBlocked,
-  capLength, prepareSpeech, pushCapped, buildWsUrl, retryDelay, closeInfo, chatFromMessage, spokenName,
+  capLength, prepareSpeech, pushCapped, buildWsUrl, retryDelay, closeInfo, chatFromMessage, spokenName, voiceProblem, NO_VOICES_MSG,
 } from './docs/tts.js';
 
 // hash round trip
-const s = normalize({ user: '@Some.User_1', key: 'abc 123&x=1', voice: 'Voice A', rate: 1.5, readName: false, blocked: 'bad, worse', maxLen: 120, hide: true });
+const s = normalize({ user: '@Some.User_1', key: 'abc 123&x=1', voice: 'Voice A', rate: 1.5, readName: false, blocked: 'bad, worse', maxLen: 120 });
 assert.equal(s.user, 'some.user_1');
 const h = buildHash(s);
 assert.ok(!h.includes('#'));
@@ -22,12 +22,10 @@ const d = parseHash('#u=abc&k=key');
 assert.equal(d.rate, DEFAULTS.rate);
 assert.equal(d.readName, true);
 assert.equal(d.maxLen, DEFAULTS.maxLen);
-assert.equal(d.hide, false);
 assert.equal(normalize({ rate: 99 }).rate, LIMITS.rate[1]);
 assert.equal(normalize({ rate: 'x' }).rate, DEFAULTS.rate);
 assert.equal(normalize({ maxLen: 5 }).maxLen, LIMITS.maxLen[0]);
 assert.equal(normalize({ maxLen: 99999 }).maxLen, LIMITS.maxLen[1]);
-assert.equal(parseHash('#u=a&k=b&hide=1').hide, true);
 assert.equal(parseHash('#u=a&k=b&n=0').readName, false);
 
 // username cleanup
@@ -74,5 +72,11 @@ assert.equal(chatFromMessage(JSON.stringify({ event: 'gift', data: {} })), null)
 assert.equal(chatFromMessage('not json'), null);
 assert.equal(chatFromMessage(JSON.stringify({ event: 'chat', data: { comment: '   ', user: {} } })), null);
 assert.equal(chatFromMessage(JSON.stringify({ event: 'chat', data: { comment: 'old', replay: true, user: {} } })), null);
+
+// no voices
+assert.equal(voiceProblem(0, true), NO_VOICES_MSG);
+assert.equal(voiceProblem(3, false), NO_VOICES_MSG);
+assert.equal(voiceProblem(3, true), '');
+assert.match(NO_VOICES_MSG, /Chrome or Edge/);
 
 console.log('all tests passed');

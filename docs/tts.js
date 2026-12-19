@@ -6,7 +6,6 @@ export const DEFAULTS = Object.freeze({
   readName: true,
   blocked: '',
   maxLen: 200,
-  hide: false,
 });
 
 export const LIMITS = Object.freeze({
@@ -35,7 +34,6 @@ export function normalize(raw = {}) {
     readName: s.readName === true || s.readName === '1' || s.readName === 1,
     blocked: String(s.blocked ?? '').slice(0, 1000),
     maxLen: Number.isFinite(maxLen) ? clamp(Math.round(maxLen), ...LIMITS.maxLen) : DEFAULTS.maxLen,
-    hide: s.hide === true || s.hide === '1' || s.hide === 1,
   };
 }
 
@@ -50,7 +48,6 @@ export function parseHash(hash) {
     readName: p.has('n') ? p.get('n') === '1' : DEFAULTS.readName,
     blocked: p.get('b') ?? '',
     maxLen: p.get('m') ?? DEFAULTS.maxLen,
-    hide: p.get('hide') === '1',
   });
 }
 
@@ -64,7 +61,6 @@ export function buildHash(settings) {
   p.set('n', s.readName ? '1' : '0');
   if (s.blocked) p.set('b', s.blocked);
   p.set('m', String(s.maxLen));
-  if (s.hide) p.set('hide', '1');
   return p.toString();
 }
 
@@ -134,4 +130,10 @@ export function chatFromMessage(raw) {
   const uniqueId = typeof m.data.user?.uniqueId === 'string' ? m.data.user.uniqueId : '';
   if (!comment.trim()) return null;
   return { comment, uniqueId };
+}
+
+export const NO_VOICES_MSG = 'This browser has no voices. Open this page in Chrome or Edge.';
+
+export function voiceProblem(voiceCount, speechSupported) {
+  return speechSupported && voiceCount > 0 ? '' : NO_VOICES_MSG;
 }
