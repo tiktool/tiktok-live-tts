@@ -1,6 +1,6 @@
 import {
   parseHash, buildHash, normalize, blockedList, isBlocked, prepareSpeech, spokenName,
-  pushCapped, buildWsUrl, retryDelay, closeInfo, chatFromMessage, voiceProblem, LIMITS,
+  pushCapped, buildWsUrl, retryDelay, closeInfo, chatFromMessage, voiceProblem, resetsRetries, speakTimeoutMs, LIMITS,
 } from './tts.js';
 
 const STORE = 'tiktok-live-tts.settings';
@@ -19,8 +19,8 @@ let attempt = 0;
 let retryTimer = 0;
 let wantOpen = false;
 let queue = [];
-let speaking = false;
 let speakTimer = 0;
+let current = null;
 
 function loadStored() {
   try {
@@ -92,33 +92,36 @@ function addRow(uniqueId, comment) {
 }
 
 function speakNext() {
-  if (speaking || !queue.length) return;
-  const text = queue[0];
+  if (current || !queue.length) return;
+  const text = queue.shift();
   const u = new SpeechSynthesisUtterance(text);
   const voice = speechSynthesis.getVoices().find((v) => v.name === settings.voice);
   if (voice) u.voice = voice;
   u.rate = settings.rate;
-  const done = () => {
+  const finish = () => {
+    if (u !== current) return;
     clearTimeout(speakTimer);
-    speaking = false;
-    queue.shift();
+    current = null;
     speakNext();
   };
-  u.onend = done;
+  u.onend = finish;
   u.onerror = (e) => {
+    if (u !== current) return;
     if (e.error === 'not-allowed') {
       clearTimeout(speakTimer);
-      speaking = false;
+      current = null;
+      queue = [text, ...queue].slice(0, LIMITS.queueCap);
       el.enable.hidden = false;
       return;
     }
-    done();
+    finish();
   };
-  speaking = true;
+  current = u;
   speakTimer = setTimeout(() => {
+    if (u !== current) return;
     speechSynthesis.cancel();
-    done();
-  }, 20000);
+    finish();
+  }, speakTimeoutMs(text, settings.rate));
   speechSynthesis.speak(u);
 }
 
@@ -145,11 +148,11 @@ function connect() {
   const mine = ws;
   mine.onopen = () => say('Connected. Waiting for chat.', 'ok');
   mine.onmessage = (e) => {
-    attempt = 0;
     let ev = '';
     try {
       const m = JSON.parse(e.data);
       ev = m.event;
+      if (resetsRetries(ev)) attempt = 0;
       if (ev === 'liveStatus' && m.data && m.data.live === false) say('That user is not live yet. Waiting.', 'info');
       if (ev === 'roomInfo') say('Live. Reading chat.', 'ok');
     } catch {
@@ -206,7 +209,8 @@ function stop() {
   if (ws) ws.close();
   ws = null;
   queue = [];
-  speaking = false;
+  current = null;
+  clearTimeout(speakTimer);
   window.speechSynthesis?.cancel();
   setRunning(false);
   say('Stopped.', 'info');
@@ -249,7 +253,7 @@ el.copy.addEventListener('click', async () => {
   el.link.select();
   try {
     await navigator.clipboard.writeText(url);
-    say('OBS link copied. It contains your key: do not show it on stream or share it.', 'info');
+    say('Start link copied. It contains your key: do not show it on stream or share it.', 'info');
   } catch {
     say('Copy the link from the box. It contains your key: do not show it on stream or share it.', 'info');
   }

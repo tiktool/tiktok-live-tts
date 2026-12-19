@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {
   DEFAULTS, LIMITS, parseHash, buildHash, normalize, cleanUser, blockedList, isBlocked,
-  capLength, prepareSpeech, pushCapped, buildWsUrl, retryDelay, closeInfo, chatFromMessage, spokenName, voiceProblem, NO_VOICES_MSG,
+  capLength, prepareSpeech, pushCapped, buildWsUrl, retryDelay, closeInfo, chatFromMessage, spokenName, voiceProblem, NO_VOICES_MSG, resetsRetries, speakTimeoutMs,
 } from './docs/tts.js';
 
 // hash round trip
@@ -78,5 +78,19 @@ assert.equal(voiceProblem(0, true), NO_VOICES_MSG);
 assert.equal(voiceProblem(3, false), NO_VOICES_MSG);
 assert.equal(voiceProblem(3, true), '');
 assert.match(NO_VOICES_MSG, /Chrome or Edge/);
+
+// retry counter
+assert.equal(resetsRetries('roomInfo'), true);
+assert.equal(resetsRetries('chat'), true);
+assert.equal(resetsRetries('liveStatus'), false);
+assert.equal(resetsRetries('ping'), false);
+assert.equal(resetsRetries(undefined), false);
+
+// speech timeout scales with length and rate
+assert.equal(speakTimeoutMs('hi', 1), 8000);
+assert.ok(speakTimeoutMs('x'.repeat(500), 0.5) > 67000);
+assert.ok(speakTimeoutMs('x'.repeat(500), 0.5) > speakTimeoutMs('x'.repeat(500), 2));
+assert.ok(speakTimeoutMs('x'.repeat(500), 0.5) <= 180000);
+assert.equal(speakTimeoutMs('hi', 0), 8000);
 
 console.log('all tests passed');

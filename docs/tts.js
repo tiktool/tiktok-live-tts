@@ -137,3 +137,15 @@ export const NO_VOICES_MSG = 'This browser has no voices. Open this page in Chro
 export function voiceProblem(voiceCount, speechSupported) {
   return speechSupported && voiceCount > 0 ? '' : NO_VOICES_MSG;
 }
+
+// Only proof of a working stream resets the retry counter. A liveStatus or ping must not,
+// otherwise a user who is not live is retried forever.
+export function resetsRetries(event) {
+  return event === 'roomInfo' || event === 'chat';
+}
+
+export function speakTimeoutMs(text, rate) {
+  const r = Number(rate) > 0 ? Number(rate) : 1;
+  const ms = 5000 + (String(text ?? '').length * 150) / r;
+  return Math.min(180000, Math.max(8000, Math.round(ms)));
+}
