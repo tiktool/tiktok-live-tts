@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok LIVE Text to Speech for OBS: Free Browser Page</title>
+<meta name="description" content="Read your TikTok LIVE chat aloud with a ready-made page. Type your username and key, press Start, or add it to OBS as a browser source. No install, no code.">
+<link rel="canonical" href="https://tiktool.github.io/tiktok-live-tts/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TikTok LIVE Text to Speech for OBS">
+<meta property="og:description" content="A ready-made page that reads your TikTok LIVE chat aloud. Works in a browser tab or as an OBS browser source.">
+<meta property="og:url" content="https://tiktool.github.io/tiktok-live-tts/">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I get text to speech on TikTok LIVE?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Open this page, type your TikTok username and your tik.tools key, and press Start. Every new chat comment is read aloud with your browser's voices and shown in a short list. For OBS, use the Copy OBS link button and paste the link into a browser source." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The page and its code are free and open source. It needs a tik.tools key to receive chat. A 7-day evaluation key is free, and paid plans apply after that. Check tik.tools/pricing for current plans." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I hear nothing in OBS?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In the browser source properties turn on the option called Control audio via OBS, then check the source in the OBS audio mixer. In a normal browser tab, click the page once, because browsers only speak after a click." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main id="panel">
+  <h1>TikTok LIVE text to speech for OBS</h1>
+  <p class="lead">Reads your TikTok LIVE chat out loud. Works in a browser tab or as an OBS browser source.</p>
+
+  <label for="user">Your TikTok username</label>
+  <input id="user" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourname">
+
+  <label for="key">Your tik.tools key</label>
+  <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="tk_...">
+  <p class="note">No key yet? <a href="https://tik.tools/login" rel="noopener">Get a free 7-day evaluation key</a>.</p>
+
+  <button id="start" class="big" type="button">Start</button>
+  <button id="stop" class="big" type="button" hidden>Stop</button>
+  <button id="retry" type="button" hidden>Try again</button>
+  <button id="enable" type="button" hidden>Click here to allow sound</button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <ul id="list" aria-label="Latest comments"></ul>
+
+  <h2>Settings</h2>
+  <label for="voice">Voice</label>
+  <select id="voice"></select>
+  <label for="rate">Speed <output id="rateOut">1.0x</output></label>
+  <input id="rate" type="range" min="0.5" max="2" step="0.1" value="1">
+  <label class="row"><input id="readName" type="checkbox" checked> Read the name before each comment</label>
+  <label for="blocked">Blocked words (comma separated, those comments are skipped)</label>
+  <input id="blocked" type="text" autocomplete="off" placeholder="word, another word">
+  <label for="maxLen">Longest message (characters)</label>
+  <input id="maxLen" type="number" min="20" max="500" step="10" value="200">
+  <div class="btns"><button id="test" type="button">Test the voice</button></div>
+  <p class="note">Settings stay on this device, in your browser.</p>
+
+  <h2>Use it in OBS</h2>
+  <label class="row"><input id="hide" type="checkbox"> Empty transparent overlay (sound only)</label>
+  <div class="btns"><button id="copy" type="button">Copy OBS link</button></div>
+  <input id="link" type="text" readonly hidden aria-label="OBS link">
+  <p class="warn">The OBS link contains your key. Do not show it on stream and do not share it. Nothing is sent to GitHub: the settings live after the # in the link, which browsers never send to a server.</p>
+
+  <h2>How to read your TikTok LIVE chat aloud</h2>
+  <ol>
+    <li>Type your TikTok username and your tik.tools key, then press Start while you are live.</li>
+    <li>Press Copy OBS link. In OBS add a Browser source and paste the link as the URL.</li>
+    <li>In the source properties turn on Control audio via OBS, so the voice shows in the audio mixer.</li>
+  </ol>
+
+  <h2>Questions</h2>
+  <h3>How do I get text to speech on TikTok LIVE?</h3>
+  <p>Open this page, type your TikTok username and your tik.tools key, and press Start. Every new chat comment is read aloud with your browser's voices and shown in a short list. For OBS, use the Copy OBS link button and paste the link into a browser source.</p>
+  <h3>Is it free?</h3>
+  <p>The page and its code are free and open source. It needs a tik.tools key to receive chat. A 7-day evaluation key is free, and paid plans apply after that. See <a href="https://tik.tools/pricing" rel="noopener">tik.tools pricing</a> for current plans.</p>
+  <h3>Why do I hear nothing in OBS?</h3>
+  <p>In the browser source properties turn on the option called Control audio via OBS, then check the source in the OBS audio mixer. In a normal browser tab, click the page once, because browsers only speak after a click.</p>
+
+  <footer>
+    <p>Made by TikTools. Open source (MIT). Not affiliated with TikTok.</p>
+    <p>More: <a href="https://tik.tools/guides/tiktok-live-text-to-speech" rel="noopener">TikTok LIVE text to speech guide</a>, and the <a href="https://tik.tools/app/tts" rel="noopener">iPhone app that reads chat aloud</a>.</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

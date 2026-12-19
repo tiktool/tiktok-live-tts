@@ -1,0 +1,28 @@
+:root { color-scheme: light dark; --bg: #fff; --fg: #15171a; --mut: #5b6470; --line: #d5d9de; --acc: #0b6bcb; --err: #b3261e; --ok: #1b7a3a; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111418; --fg: #eceff3; --mut: #9aa4b1; --line: #2b323b; --acc: #5aa9ff; --err: #ff8a80; --ok: #6fd18a; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+body.hide { background: transparent; }
+body.hide > * { display: none; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 1.15rem; margin: 32px 0 8px; }
+.lead, .note { color: var(--mut); margin: 0 0 16px; }
+label { display: block; font-weight: 600; margin: 14px 0 4px; }
+label.row { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+input[type=text], input[type=password], input[type=number], select, textarea { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+input[type=range] { width: 100%; }
+button { font: inherit; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+button.big { width: 100%; padding: 16px; font-size: 1.2rem; font-weight: 700; background: var(--acc); border-color: var(--acc); color: #fff; margin-top: 18px; }
+button[hidden], [hidden] { display: none !important; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+#status { min-height: 1.5em; margin: 14px 0 0; font-weight: 600; }
+#status.err { color: var(--err); }
+#status.ok { color: var(--ok); }
+#list { list-style: none; padding: 0; margin: 12px 0 0; }
+#list li { padding: 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.warn { border-left: 4px solid var(--err); padding: 4px 12px; margin: 12px 0; }
+#link { margin-top: 8px; }
+details { margin: 8px 0; } summary { cursor: pointer; font-weight: 600; }
+a { color: var(--acc); }
+footer { margin-top: 40px; color: var(--mut); font-size: .9rem; }

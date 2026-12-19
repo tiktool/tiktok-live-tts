@@ -1,0 +1,10 @@
+{
+  "name": "tiktok-live-tts",
+  "version": "1.0.0",
+  "description": "Ready-made TikTok LIVE text to speech page for OBS browser sources. Plain HTML, no build.",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node test.mjs" }
+}
